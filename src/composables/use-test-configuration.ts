@@ -118,7 +118,7 @@ export function useTestConfiguration(certificationId: string) {
   };
 
   // Initialize on creation
-  initialize();
+  const initPromise = initialize();
 
   return {
     // State
@@ -137,5 +137,8 @@ export function useTestConfiguration(certificationId: string) {
     updateShuffleQuestions,
     updateShowExplanations,
     resetToDefaults,
+
+    // For testing
+    _initPromise: initPromise,
   };
 }

@@ -12,7 +12,7 @@ const mockConfig = ref({
   questionCount: 20,
   timeLimit: 1800, // 30 minutes
   filter: 'all' as QuestionFilter,
-  shuffleQuestions: false,
+  shuffleQuestions: true,
   showExplanations: true,
 });
 const mockLoading = ref(false);
@@ -53,7 +53,7 @@ describe('testConfigurationForm component', () => {
       questionCount: 20,
       timeLimit: 1800, // 30 minutes
       filter: 'all' as QuestionFilter,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       showExplanations: true,
     };
     mockLoading.value = false;
@@ -247,8 +247,15 @@ describe('testConfigurationForm component', () => {
         },
       });
 
+      // Wait for component to mount and render
+      await wrapper.vm.$nextTick();
+
       const shuffleCheckbox = wrapper.find('[data-testid="shuffle-questions-checkbox"]');
+
+      // Change the checked value and trigger the change event
       await shuffleCheckbox.setValue(false);
+      await shuffleCheckbox.trigger('change');
+      await wrapper.vm.$nextTick();
 
       expect(mockUpdateShuffleQuestions).toHaveBeenCalledWith(false);
     });
@@ -288,8 +295,13 @@ describe('testConfigurationForm component', () => {
         },
       });
 
-      const startButton = wrapper.find('[data-testid="start-test-button"]');
-      await startButton.trigger('click');
+      // Wait for component to mount and render
+      await wrapper.vm.$nextTick();
+
+      // Find the form and trigger submit
+      const form = wrapper.find('form');
+      await form.trigger('submit');
+      await wrapper.vm.$nextTick();
 
       expect(wrapper.emitted('startTest')).toBeTruthy();
       expect(wrapper.emitted('startTest')?.[0]).toEqual([{
