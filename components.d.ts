@@ -14,6 +14,7 @@ declare module 'vue' {
     RouterView: typeof import('vue-router')['RouterView']
     TestConfigurationForm: typeof import('./src/components/test-configuration-form.vue')['default']
     TestSessionNavigation: typeof import('./src/components/test-session-navigation.vue')['default']
+    TestSessionResults: typeof import('./src/components/TestSessionResults.vue')['default']
     TestSessionTimer: typeof import('./src/components/TestSessionTimer.vue')['default']
     VHeader: typeof import('./src/components/v-header.vue')['default']
   }

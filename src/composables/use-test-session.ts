@@ -1,12 +1,20 @@
 import type { CertificationQuestionWithHash } from '@/types';
 import type { TestConfig, TestSession as TestSessionType } from '@/types/test-session';
+import type { TestResults } from '@/utils/test-results';
 import { computed, ref } from 'vue';
+
+import { calculateTestResults } from '@/utils/test-results';
+
 import { useCertifications } from './use-certifications';
+import { useLocalStorage } from './use-local-storage';
 
 export function useTestSession() {
   const session = ref<TestSessionType | null>(null);
   const isLoading = ref(false);
   const error = ref<string | null>(null);
+  const results = ref<TestResults | null>(null);
+
+  const localStorage = useLocalStorage();
 
   // Computed properties
   const currentQuestion = computed(() => {
@@ -136,6 +144,86 @@ export function useTestSession() {
     session.value.endTime = new Date();
   }
 
+  function submitTest(): TestResults | null {
+    if (!session.value) {
+      return null;
+    }
+
+    // Complete the session if not already completed
+    if (session.value.status !== 'completed') {
+      completeSession();
+    }
+
+    // Calculate results
+    const testResults = calculateTestResults(session.value);
+    results.value = testResults;
+
+    // Save individual question attempts
+    for (const questionResult of testResults.questionResults) {
+      const question = session.value.questions.find(q => q.hash === questionResult.questionHash);
+      if (question && questionResult.userAnswer) {
+        const attempt = {
+          questionHash: questionResult.questionHash,
+          selectedAnswer: questionResult.userAnswer,
+          isCorrect: questionResult.isCorrect,
+          timeSpent: testResults.avgTimePerQuestionMs, // Approximate since we don't track per-question timing
+          attemptDate: new Date(),
+        };
+        localStorage.saveQuestionAttempt(attempt);
+      }
+    }
+
+    // Save test result
+    const testResult = {
+      sessionId: session.value.id,
+      certificationId: session.value.certificationId,
+      score: testResults.score,
+      totalQuestions: testResults.totalQuestions,
+      correctAnswers: testResults.correctAnswers,
+      timeSpent: testResults.timeSpentMs,
+      attempts: testResults.questionResults.map((qr) => {
+        return {
+          questionHash: qr.questionHash,
+          selectedAnswer: qr.userAnswer || '',
+          isCorrect: qr.isCorrect,
+          timeSpent: testResults.avgTimePerQuestionMs,
+          attemptDate: new Date(),
+        };
+      }),
+      completedAt: new Date(),
+      passed: testResults.score >= 70, // Default passing score
+    };
+
+    localStorage.saveTestResult(testResult);
+
+    return testResults;
+  }
+
+  function getTestResults(): TestResults | null {
+    return results.value;
+  }
+
+  function clearResults(): void {
+    results.value = null;
+  }
+
+  function retakeTest(): void {
+    if (!session.value) {
+      return;
+    }
+
+    // Create a new session with the same config
+    const config = session.value.config;
+
+    // Clear current session and results
+    session.value = null;
+    results.value = null;
+    error.value = null;
+
+    // Create new session
+    createSession(config);
+  }
+
   // Helper functions
   function generateSessionId(): string {
     return `session-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
@@ -179,6 +267,7 @@ export function useTestSession() {
     session: computed(() => session.value),
     isLoading: computed(() => isLoading.value),
     error: computed(() => error.value),
+    results: computed(() => results.value),
 
     // Computed
     currentQuestion,
@@ -196,5 +285,9 @@ export function useTestSession() {
     pauseSession,
     resumeSession,
     completeSession,
+    submitTest,
+    getTestResults,
+    clearResults,
+    retakeTest,
   };
 }
