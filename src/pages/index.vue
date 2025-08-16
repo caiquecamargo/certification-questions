@@ -16,7 +16,7 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <!-- Loading State -->
       <div v-if="loading" data-testid="loading" class="flex justify-center items-center py-12">
-        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600" />
+        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
       </div>
 
       <!-- Error State -->
@@ -57,7 +57,7 @@
           :to="`/certifications/${certification.id}`"
           data-testid="certification-card"
           tabindex="0"
-          class="group block bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden border border-gray-200 hover:border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+          class="group block bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden border border-gray-200 hover:border-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
         >
           <!-- Image -->
           <div class="aspect-w-16 aspect-h-9 bg-gray-100">
@@ -70,7 +70,7 @@
 
           <!-- Content -->
           <div class="p-6">
-            <h2 class="text-xl font-semibold text-gray-900 group-hover:text-blue-600 transition-colors duration-300">
+            <h2 class="text-xl font-semibold text-gray-900 group-hover:text-primary transition-colors duration-300">
               {{ certification.title }}
             </h2>
 
@@ -97,7 +97,7 @@
 
             <!-- Call to Action -->
             <div class="mt-4 pt-4 border-t border-gray-100">
-              <span class="text-blue-600 font-medium group-hover:text-blue-700 transition-colors duration-300">
+              <span class="text-primary font-medium group-hover:text-yellow-600 transition-colors duration-300">
                 Começar prática →
               </span>
             </div>
