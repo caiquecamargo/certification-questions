@@ -102,7 +102,7 @@ export function useLocalStorage() {
         return results;
       }
 
-      return results.filter(result => result.certificationId === certificationId);
+      return results.filter((result: TestResult) => result.certificationId === certificationId);
     }
     catch (error) {
       console.warn('Failed to load test results:', error);

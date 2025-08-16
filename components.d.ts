@@ -10,9 +10,9 @@ declare module 'vue' {
   export interface GlobalComponents {
     CHeader: typeof import('./src/components/c-header.vue')['default']
     CQuestion: typeof import('./src/components/c-question.vue')['default']
-    HelloWorld: typeof import('./src/components/HelloWorld.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    TestConfigurationForm: typeof import('./src/components/test-configuration-form.vue')['default']
     VHeader: typeof import('./src/components/v-header.vue')['default']
   }
 }

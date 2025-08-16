@@ -13,10 +13,8 @@ export type SessionStatus = 'active' | 'completed' | 'paused';
 export interface TestConfig {
   certificationId: string;
   questionCount: number;
-  questionFilter: QuestionFilter;
-  timeLimit: number;
-  simulationMode: boolean;
   filter: QuestionFilter;
+  timeLimit: number;
   shuffleQuestions: boolean;
   showExplanations: boolean;
 }

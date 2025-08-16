@@ -12,16 +12,20 @@ describe('test Session Data Models', () => {
   describe('testConfig', () => {
     it('should have correct default structure', () => {
       const config: TestConfig = {
+        certificationId: 'test-cert',
         questionCount: 10,
-        questionFilter: 'all',
+        filter: 'all',
         timeLimit: 60,
-        simulationMode: false,
+        shuffleQuestions: false,
+        showExplanations: true,
       };
 
+      expect(config.certificationId).toBe('test-cert');
       expect(config.questionCount).toBe(10);
-      expect(config.questionFilter).toBe('all');
+      expect(config.filter).toBe('all');
       expect(config.timeLimit).toBe(60);
-      expect(config.simulationMode).toBe(false);
+      expect(config.shuffleQuestions).toBe(false);
+      expect(config.showExplanations).toBe(true);
     });
 
     it('should support all question filter types', () => {
@@ -36,13 +40,15 @@ describe('test Session Data Models', () => {
 
       filters.forEach((filter) => {
         const config: TestConfig = {
+          certificationId: 'test-cert',
           questionCount: 10,
-          questionFilter: filter,
+          filter,
           timeLimit: 60,
-          simulationMode: false,
+          shuffleQuestions: false,
+          showExplanations: true,
         };
 
-        expect(config.questionFilter).toBe(filter);
+        expect(config.filter).toBe(filter);
       });
     });
   });
@@ -58,10 +64,12 @@ describe('test Session Data Models', () => {
         startTime: new Date('2025-08-16T10:00:00Z'),
         timeLimit: 3600,
         config: {
+          certificationId: 'lpi-linux-essentials',
           questionCount: 40,
-          questionFilter: 'new',
+          filter: 'new',
           timeLimit: 3600,
-          simulationMode: true,
+          shuffleQuestions: true,
+          showExplanations: false,
         },
         status: 'active',
       };
@@ -70,7 +78,7 @@ describe('test Session Data Models', () => {
       expect(session.status).toBe('active');
       expect(session.currentQuestionIndex).toBe(0);
       expect(session.answers).toEqual({});
-      expect(session.config.simulationMode).toBe(true);
+      expect(session.config.shuffleQuestions).toBe(true);
     });
 
     it('should support all session statuses', () => {
@@ -85,10 +93,12 @@ describe('test Session Data Models', () => {
           answers: {},
           startTime: new Date(),
           config: {
+            certificationId: 'test-cert',
             questionCount: 10,
-            questionFilter: 'all',
+            filter: 'all',
             timeLimit: 60,
-            simulationMode: false,
+            shuffleQuestions: false,
+            showExplanations: true,
           },
           status,
         };
