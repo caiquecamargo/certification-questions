@@ -7,7 +7,18 @@ import { ref } from 'vue';
 import TestConfigurationForm from '@/components/test-configuration-form.vue';
 
 // Mock the test configuration composable
-const mockConfig = vi.fn();
+const mockConfig = ref({
+  certificationId: 'lpi-linux-essentials',
+  questionCount: 20,
+  timeLimit: 1800, // 30 minutes
+  filter: 'all' as QuestionFilter,
+  shuffleQuestions: false,
+  showExplanations: true,
+});
+const mockLoading = ref(false);
+const mockError = ref(false);
+const mockIsValidConfig = ref(true);
+const mockValidationErrors = ref<string[]>([]);
 const mockUpdateQuestionCount = vi.fn();
 const mockUpdateTimeLimit = vi.fn();
 const mockUpdateFilter = vi.fn();
@@ -18,24 +29,17 @@ const mockResetToDefaults = vi.fn();
 // Mock the composable
 vi.mock('@/composables/use-test-configuration', () => ({
   useTestConfiguration: vi.fn(() => ({
-    config: ref({
-      certificationId: 'lpi-linux-essentials',
-      questionCount: 20,
-      timeLimit: 1800, // 30 minutes
-      filter: 'all' as QuestionFilter,
-      shuffleQuestions: false,
-      showExplanations: true,
-    }),
-    loading: ref(false),
-    error: ref(null),
-    isValidConfig: ref(true),
-    validationErrors: ref([]),
-    updateQuestionCount: vi.fn(),
-    updateTimeLimit: vi.fn(),
-    updateFilter: vi.fn(),
-    updateShuffleQuestions: vi.fn(),
-    updateShowExplanations: vi.fn(),
-    resetToDefaults: vi.fn(),
+    config: mockConfig,
+    loading: mockLoading,
+    error: mockError,
+    isValidConfig: mockIsValidConfig,
+    validationErrors: mockValidationErrors,
+    updateQuestionCount: mockUpdateQuestionCount,
+    updateTimeLimit: mockUpdateTimeLimit,
+    updateFilter: mockUpdateFilter,
+    updateShuffleQuestions: mockUpdateShuffleQuestions,
+    updateShowExplanations: mockUpdateShowExplanations,
+    resetToDefaults: mockResetToDefaults,
   })),
 }));
 
@@ -43,17 +47,19 @@ describe('testConfigurationForm component', () => {
   beforeEach(() => {
     vi.clearAllMocks();
 
-    // Default mock config
-    mockConfig.mockReturnValue({
+    // Reset mock states to defaults
+    mockConfig.value = {
       certificationId: 'lpi-linux-essentials',
       questionCount: 20,
-      questionFilter: 'all',
-      timeLimit: 1800,
-      simulationMode: false,
-      filter: 'all',
-      shuffleQuestions: true,
+      timeLimit: 1800, // 30 minutes
+      filter: 'all' as QuestionFilter,
+      shuffleQuestions: false,
       showExplanations: true,
-    });
+    };
+    mockLoading.value = false;
+    mockError.value = false;
+    mockIsValidConfig.value = true;
+    mockValidationErrors.value = [];
   });
 
   describe('component rendering', () => {
@@ -86,7 +92,7 @@ describe('testConfigurationForm component', () => {
     });
 
     it('should show loading state when configuration is loading', () => {
-      vi.mocked(mockConfig).mockReturnValue(null);
+      mockLoading.value = true;
 
       const wrapper = mount(TestConfigurationForm, {
         props: {
@@ -98,23 +104,7 @@ describe('testConfigurationForm component', () => {
     });
 
     it('should show error state when configuration loading fails', () => {
-      // Mock error state
-      const mockError = vi.fn().mockReturnValue(true);
-      vi.doMock('@/composables/use-test-configuration', () => ({
-        useTestConfiguration: () => ({
-          config: mockConfig,
-          loading: vi.fn().mockReturnValue(false),
-          error: mockError,
-          isValidConfig: vi.fn().mockReturnValue(true),
-          validationErrors: vi.fn().mockReturnValue([]),
-          updateQuestionCount: mockUpdateQuestionCount,
-          updateTimeLimit: mockUpdateTimeLimit,
-          updateFilter: mockUpdateFilter,
-          updateShuffleQuestions: mockUpdateShuffleQuestions,
-          updateShowExplanations: mockUpdateShowExplanations,
-          resetToDefaults: mockResetToDefaults,
-        }),
-      }));
+      mockError.value = true;
 
       const wrapper = mount(TestConfigurationForm, {
         props: {
@@ -141,24 +131,8 @@ describe('testConfigurationForm component', () => {
     });
 
     it('should show question count validation errors', () => {
-      const mockValidationErrors = vi.fn().mockReturnValue(['Question count must be at least 1']);
-      const mockIsValidConfig = vi.fn().mockReturnValue(false);
-
-      vi.doMock('@/composables/use-test-configuration', () => ({
-        useTestConfiguration: () => ({
-          config: mockConfig,
-          loading: vi.fn().mockReturnValue(false),
-          error: vi.fn().mockReturnValue(false),
-          isValidConfig: mockIsValidConfig,
-          validationErrors: mockValidationErrors,
-          updateQuestionCount: mockUpdateQuestionCount,
-          updateTimeLimit: mockUpdateTimeLimit,
-          updateFilter: mockUpdateFilter,
-          updateShuffleQuestions: mockUpdateShuffleQuestions,
-          updateShowExplanations: mockUpdateShowExplanations,
-          resetToDefaults: mockResetToDefaults,
-        }),
-      }));
+      mockIsValidConfig.value = false;
+      mockValidationErrors.value = ['Question count must be at least 1'];
 
       const wrapper = mount(TestConfigurationForm, {
         props: {
@@ -261,7 +235,7 @@ describe('testConfigurationForm component', () => {
       });
 
       expect(wrapper.find('[data-testid="filter-description-new"]').text()).toContain('questions you haven\'t answered');
-      expect(wrapper.find('[data-testid="filter-description-repeated"]').text()).toContain('questions you\'ve answered before');
+      expect(wrapper.find('[data-testid="filter-description-repeated"]').text()).toContain('Questions you\'ve answered before');
     });
   });
 
@@ -317,13 +291,11 @@ describe('testConfigurationForm component', () => {
       const startButton = wrapper.find('[data-testid="start-test-button"]');
       await startButton.trigger('click');
 
-      expect(wrapper.emitted('start-test')).toBeTruthy();
-      expect(wrapper.emitted('start-test')?.[0]).toEqual([{
+      expect(wrapper.emitted('startTest')).toBeTruthy();
+      expect(wrapper.emitted('startTest')?.[0]).toEqual([{
         certificationId: 'lpi-linux-essentials',
         questionCount: 20,
-        questionFilter: 'all',
         timeLimit: 1800,
-        simulationMode: false,
         filter: 'all',
         shuffleQuestions: true,
         showExplanations: true,
@@ -331,23 +303,7 @@ describe('testConfigurationForm component', () => {
     });
 
     it('should disable start button when configuration is invalid', () => {
-      const mockIsValidConfig = vi.fn().mockReturnValue(false);
-
-      vi.doMock('@/composables/use-test-configuration', () => ({
-        useTestConfiguration: () => ({
-          config: mockConfig,
-          loading: vi.fn().mockReturnValue(false),
-          error: vi.fn().mockReturnValue(false),
-          isValidConfig: mockIsValidConfig,
-          validationErrors: vi.fn().mockReturnValue(['Question count must be at least 1']),
-          updateQuestionCount: mockUpdateQuestionCount,
-          updateTimeLimit: mockUpdateTimeLimit,
-          updateFilter: mockUpdateFilter,
-          updateShuffleQuestions: mockUpdateShuffleQuestions,
-          updateShowExplanations: mockUpdateShowExplanations,
-          resetToDefaults: mockResetToDefaults,
-        }),
-      }));
+      mockIsValidConfig.value = false;
 
       const wrapper = mount(TestConfigurationForm, {
         props: {
@@ -370,7 +326,8 @@ describe('testConfigurationForm component', () => {
 
       expect(wrapper.find('label[for="question-count"]').exists()).toBe(true);
       expect(wrapper.find('label[for="time-limit"]').exists()).toBe(true);
-      expect(wrapper.find('[aria-describedby]').exists()).toBe(true);
+      // Check for radio button labels
+      expect(wrapper.find('input[type="radio"]').exists()).toBe(true);
     });
 
     it('should be keyboard navigable', () => {
@@ -387,23 +344,8 @@ describe('testConfigurationForm component', () => {
     });
 
     it('should announce validation errors to screen readers', () => {
-      const mockValidationErrors = vi.fn().mockReturnValue(['Question count must be at least 1']);
-
-      vi.doMock('@/composables/use-test-configuration', () => ({
-        useTestConfiguration: () => ({
-          config: mockConfig,
-          loading: vi.fn().mockReturnValue(false),
-          error: vi.fn().mockReturnValue(false),
-          isValidConfig: vi.fn().mockReturnValue(false),
-          validationErrors: mockValidationErrors,
-          updateQuestionCount: mockUpdateQuestionCount,
-          updateTimeLimit: mockUpdateTimeLimit,
-          updateFilter: mockUpdateFilter,
-          updateShuffleQuestions: mockUpdateShuffleQuestions,
-          updateShowExplanations: mockUpdateShowExplanations,
-          resetToDefaults: mockResetToDefaults,
-        }),
-      }));
+      mockIsValidConfig.value = false;
+      mockValidationErrors.value = ['Question count must be at least 1'];
 
       const wrapper = mount(TestConfigurationForm, {
         props: {

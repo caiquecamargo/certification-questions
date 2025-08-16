@@ -45,9 +45,7 @@ describe('useTestConfiguration composable', () => {
       expect(config.value).toEqual({
         certificationId: 'lpi-linux-essentials',
         questionCount: 20,
-        questionFilter: 'all',
         timeLimit: 1800, // 30 minutes
-        simulationMode: false,
         filter: 'all',
         shuffleQuestions: true,
         showExplanations: true,
