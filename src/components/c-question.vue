@@ -34,10 +34,11 @@
 
 <script setup lang="ts">
 import type { CertificationQuestionWithHash } from '@/types';
-import { ref, watch } from 'vue';
+import { ref, watch, watchEffect } from 'vue';
 
-const { question } = defineProps<{
+const { question, selectedAnswer } = defineProps<{
   question: CertificationQuestionWithHash;
+  selectedAnswer?: string;
 }>();
 
 const emit = defineEmits<{
@@ -46,8 +47,14 @@ const emit = defineEmits<{
 
 const selectedOption = ref<string>();
 
+// Watch for external changes to selectedAnswer
+watchEffect(() => {
+  selectedOption.value = selectedAnswer;
+});
+
 watch(selectedOption, (newValue) => {
-  if (newValue)
+  if (newValue) {
     emit('selected', newValue);
+  }
 });
 </script>
