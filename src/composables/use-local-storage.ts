@@ -1,10 +1,11 @@
-import type { QuestionAttempt, TestResult } from '@/types/test-session';
+import type { QuestionAttempt, TestConfig, TestResult } from '@/types/test-session';
 
 export interface UserPreferences {
   darkMode: boolean;
   defaultQuestionCount: number;
   showTimer: boolean;
   autoSave: boolean;
+  testConfigurations?: Record<string, TestConfig>;
 }
 
 const STORAGE_KEYS = {

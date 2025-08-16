@@ -11,10 +11,14 @@ export type QuestionFilter
 export type SessionStatus = 'active' | 'completed' | 'paused';
 
 export interface TestConfig {
+  certificationId: string;
   questionCount: number;
   questionFilter: QuestionFilter;
-  timeLimit?: number;
+  timeLimit: number;
   simulationMode: boolean;
+  filter: QuestionFilter;
+  shuffleQuestions: boolean;
+  showExplanations: boolean;
 }
 
 export interface TestSession {
