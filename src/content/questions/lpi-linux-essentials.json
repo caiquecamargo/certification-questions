@@ -1,0 +1,1002 @@
+[
+  {
+    "question": "Qual comando é utilizado para exibir o conteúdo de um arquivo de texto no terminal, página por página?",
+    "options": {
+      "a": "cat",
+      "b": "more",
+      "c": "type",
+      "d": "echo"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "No FHS (Filesystem Hierarchy Standard), qual diretório é destinado a conter os arquivos de configuração do sistema e de programas?",
+    "options": {
+      "a": "/home",
+      "b": "/usr",
+      "c": "/etc",
+      "d": "/var"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual opção do comando `ls` é usada para listar os arquivos em formato longo, mostrando permissões, dono, tamanho e data?",
+    "options": {
+      "a": "-a",
+      "b": "-h",
+      "c": "-r",
+      "d": "-l"
+    },
+    "answer": "d"
+  },
+  {
+    "question": "Para obter privilégios de superusuário (root) para executar um único comando, qual utilitário deve preceder o comando?",
+    "options": {
+      "a": "runas",
+      "b": "sudo",
+      "c": "su",
+      "d": "root"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual comando é usado para criar um novo diretório chamado 'projetos'?",
+    "options": {
+      "a": "crdir projetos",
+      "b": "newdir projetos",
+      "c": "mkdir projetos",
+      "d": "mk dir projetos"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual licença de software livre é conhecida por sua natureza 'permissiva', permitindo que o código seja usado em software proprietário com poucas restrições?",
+    "options": {
+      "a": "GPLv3",
+      "b": "AGPL",
+      "c": "LGPL",
+      "d": "MIT"
+    },
+    "answer": "d"
+  },
+  {
+    "question": "O que o comando `chmod 755 script.sh` faz?",
+    "options": {
+      "a": "Define o dono, o grupo e outros com permissão de leitura e execução.",
+      "b": "Concede permissão total (rwx) para o dono, e leitura/execução (r-x) para o grupo e outros.",
+      "c": "Remove todas as permissões do arquivo para todos.",
+      "d": "Concede permissão total (rwx) para o dono e o grupo, e apenas leitura para outros."
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual caractere é usado para redirecionar a saída padrão de um comando para um arquivo, sobrescrevendo o conteúdo do arquivo se ele já existir?",
+    "options": {
+      "a": "|",
+      "b": ">>",
+      "c": "<",
+      "d": ">"
+    },
+    "answer": "d"
+  },
+  {
+    "question": "Qual comando é usado para exibir as primeiras 10 linhas de um arquivo chamado 'log.txt'?",
+    "options": {
+      "a": "head log.txt",
+      "b": "tail log.txt",
+      "c": "cat -n 10 log.txt",
+      "d": "first log.txt"
+    },
+    "answer": "a"
+  },
+  {
+    "question": "Para procurar pela palavra 'error' dentro do arquivo 'application.log', qual comando você usaria?",
+    "options": {
+      "a": "find error application.log",
+      "b": "search error in application.log",
+      "c": "grep error application.log",
+      "d": "locate error application.log"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual comando é usado para mover o arquivo `relatorio.pdf` do diretório atual para o diretório `/home/usuario/documentos`?",
+    "options": {
+      "a": "cp relatorio.pdf /home/usuario/documentos",
+      "b": "mv relatorio.pdf /home/usuario/documentos",
+      "c": "move relatorio.pdf /home/usuario/documentos",
+      "d": "rm relatorio.pdf /home/usuario/documentos"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "O que o comando `pwd` faz?",
+    "options": {
+      "a": "Altera a senha do usuário atual.",
+      "b": "Lista os processos em execução.",
+      "c": "Mostra o caminho do diretório de trabalho atual.",
+      "d": "Desliga o sistema com segurança."
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual ferramenta é usada para arquivar (agrupar) múltiplos arquivos e diretórios em um único arquivo?",
+    "options": {
+      "a": "gzip",
+      "b": "zip",
+      "c": "tar",
+      "d": "bzip2"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual variável de ambiente contém uma lista de diretórios que o shell procura por comandos executáveis?",
+    "options": {
+      "a": "$HOME",
+      "b": "$SHELL",
+      "c": "$USER",
+      "d": "$PATH"
+    },
+    "answer": "d"
+  },
+  {
+    "question": "Qual comando pode ser usado para verificar a conectividade de rede com um host remoto, enviando pacotes ICMP Echo Request?",
+    "options": {
+      "a": "netstat",
+      "b": "ifconfig",
+      "c": "ping",
+      "d": "host"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual comando é usado para alterar o proprietário (usuário) e o grupo de um arquivo ao mesmo tempo?",
+    "options": {
+      "a": "chmod",
+      "b": "chown",
+      "c": "chgrp",
+      "d": "usermod"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Se você executar `ls -l`, e a primeira parte de uma linha de permissões for `d_rwxr-xr--`, o que o 'd' significa?",
+    "options": {
+      "a": "É um arquivo de dados.",
+      "b": "É um link simbólico (symbolic link).",
+      "c": "É um diretório.",
+      "d": "O arquivo está deletado."
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual dos seguintes é um exemplo de uma distribuição baseada no sistema de pacotes RPM?",
+    "options": {
+      "a": "Debian",
+      "b": "Ubuntu",
+      "c": "Fedora",
+      "d": "Arch Linux"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "O que o comando `history` faz?",
+    "options": {
+      "a": "Mostra um histórico do uso do sistema.",
+      "b": "Lista os comandos executados anteriormente na sessão do terminal.",
+      "c": "Apresenta a história do desenvolvimento do Linux.",
+      "d": "Verifica a integridade do sistema de arquivos."
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Para criar um link simbólico chamado `link_log` para o arquivo `/var/log/syslog`, qual comando está correto?",
+    "options": {
+      "a": "ln -s /var/log/syslog link_log",
+      "b": "link /var/log/syslog link_log",
+      "c": "ln link_log /var/log/syslog",
+      "d": "ln -h /var/log/syslog link_log"
+    },
+    "answer": "a"
+  },
+  {
+    "question": "Qual comando é usado para remover um diretório que está vazio?",
+    "options": {
+      "a": "rm -f",
+      "b": "deldir",
+      "c": "rmdir",
+      "d": "rm -e"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual caractere representa o diretório 'home' do usuário atual na linha de comando?",
+    "options": {
+      "a": "/",
+      "b": ".",
+      "c": "~",
+      "d": ".."
+    },
+    "answer": "c"
+  },
+  {
+    "question": "O que `tail -n 50 /var/log/messages` faz?",
+    "options": {
+      "a": "Exibe as primeiras 50 linhas do arquivo.",
+      "b": "Exibe as últimas 50 linhas do arquivo.",
+      "c": "Exibe as linhas de 1 a 50 do arquivo.",
+      "d": "Atualiza o arquivo mostrando as últimas 50 linhas a cada segundo."
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual é a principal função do Kernel Linux?",
+    "options": {
+      "a": "Fornecer a interface gráfica para o usuário.",
+      "b": "Gerenciar o hardware do computador e os recursos do sistema.",
+      "c": "Disponibilizar um navegador de internet padrão.",
+      "d": "Instalar e remover pacotes de software."
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual comando pode ser usado para extrair arquivos de um arquivo `backup.tar.gz`?",
+    "options": {
+      "a": "tar -xzf backup.tar.gz",
+      "b": "tar -czf backup.tar.gz",
+      "c": "gzip -d backup.tar.gz",
+      "d": "unzip backup.tar.gz"
+    },
+    "answer": "a"
+  },
+  {
+    "question": "Para encontrar todos os arquivos no sistema de arquivos que foram modificados nos últimos 2 dias, qual comando pode ser usado?",
+    "options": {
+      "a": "find / -mtime -2",
+      "b": "grep -mtime 2 /",
+      "c": "locate -t 2",
+      "d": "search / -mtime -2"
+    },
+    "answer": "a"
+  },
+  {
+    "question": "No comando `ls -l`, o que a segunda coluna representa?",
+    "options": {
+      "a": "O número de links físicos para o arquivo.",
+      "b": "O tamanho do arquivo em blocos.",
+      "c": "O nome do grupo proprietário.",
+      "d": "O nome do usuário proprietário."
+    },
+    "answer": "a"
+  },
+  {
+    "question": "Qual comando altera o grupo proprietário de um arquivo para 'developers'?",
+    "options": {
+      "a": "chmod file.txt developers",
+      "b": "chown :developers file.txt",
+      "c": "groupmod developers file.txt",
+      "d": "setgroup developers file.txt"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual é o propósito do caractere `|` (pipe)?",
+    "options": {
+      "a": "Executar o próximo comando apenas se o anterior falhar.",
+      "b": "Executar dois comandos em paralelo.",
+      "c": "Salvar a saída de um comando em um arquivo.",
+      "d": "Usar a saída de um comando como entrada para outro comando."
+    },
+    "answer": "d"
+  },
+  {
+    "question": "Qual das seguintes aplicações é um exemplo de software de suíte de escritório de código aberto?",
+    "options": {
+      "a": "Microsoft Office",
+      "b": "Adobe Photoshop",
+      "c": "LibreOffice",
+      "d": "Final Cut Pro"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "O comando `chmod u=rwx,g=rx,o=r arquivo` é equivalente a qual notação octal?",
+    "options": {
+      "a": "777",
+      "b": "754",
+      "c": "644",
+      "d": "751"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual comando é usado para exibir a quantidade de espaço em disco usado e livre no sistema de arquivos de forma legível?",
+    "options": {
+      "a": "du -h",
+      "b": "free -h",
+      "c": "df -h",
+      "d": "ls -h"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Para remover o arquivo `documento.txt` permanentemente, sem pedir confirmação, qual comando você usaria?",
+    "options": {
+      "a": "rm -i documento.txt",
+      "b": "rm -f documento.txt",
+      "c": "del documento.txt",
+      "d": "rmdir documento.txt"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "O que o comando `whoami` exibe?",
+    "options": {
+      "a": "Lista todos os usuários logados no sistema.",
+      "b": "Mostra o nome do usuário que está executando o comando.",
+      "c": "Exibe informações detalhadas sobre um usuário específico.",
+      "d": "Mostra o uptime do sistema."
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual arquivo no diretório de um usuário normalmente contém as configurações de seu ambiente de shell, como aliases e variáveis?",
+    "options": {
+      "a": "~/.profile",
+      "b": "~/.bashrc",
+      "c": "/etc/profile",
+      "d": "/etc/bash.bashrc"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual comando é usado para exibir informações sobre a CPU do sistema?",
+    "options": {
+      "a": "free",
+      "b": "meminfo",
+      "c": "iostat",
+      "d": "lscpu"
+    },
+    "answer": "d"
+  },
+  {
+    "question": "O que significa dizer que uma distribuição Linux é 'LTS'?",
+    "options": {
+      "a": "Linux Technology Standard",
+      "b": "Lightweight Terminal Server",
+      "c": "Long Term Support (Suporte de Longo Prazo)",
+      "d": "Latest Technical Series"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual comando para de maneira segura um processo com o PID 1234, permitindo que ele finalize suas operações?",
+    "options": {
+      "a": "kill -9 1234",
+      "b": "kill -STOP 1234",
+      "c": "kill -TERM 1234",
+      "d": "kill -CONT 1234"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "O que o comando `id` faz?",
+    "options": {
+      "a": "Mostra a identificação do processo do shell atual.",
+      "b": "Lista os discos rígidos e suas partições.",
+      "c": "Exibe o UID (User ID) e GID (Group ID) do usuário atual.",
+      "d": "Identifica o tipo de sistema de arquivos."
+    },
+    "answer": "c"
+  },
+  {
+    "question": "No comando `tar -cvf backup.tar /home/user`, o que a opção 'f' especifica?",
+    "options": {
+      "a": "Força a sobrescrita de arquivos existentes.",
+      "b": "Usa compressão gzip.",
+      "c": "Que o próximo argumento é o nome do arquivo de saída.",
+      "d": "Modo verboso, listando os arquivos processados."
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual diretório, segundo o FHS, é utilizado para armazenar dados variáveis de programas, como logs e bancos de dados?",
+    "options": {
+      "a": "/etc",
+      "b": "/opt",
+      "c": "/var",
+      "d": "/srv"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Para mudar para o diretório imediatamente anterior que você estava, qual comando é o mais rápido?",
+    "options": {
+      "a": "cd ..",
+      "b": "cd ~",
+      "c": "cd -",
+      "d": "cd /"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual é a principal diferença entre um link simbólico (soft link) e um link físico (hard link)?",
+    "options": {
+      "a": "Hard links podem apontar para diretórios, soft links não.",
+      "b": "Soft links funcionam através de diferentes sistemas de arquivos, hard links não.",
+      "c": "Hard links possuem seu próprio inode, soft links não.",
+      "d": "Soft links não podem ser deletados, hard links podem."
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual comando adicionaria o usuário 'ana' ao grupo 'vendas'?",
+    "options": {
+      "a": "usermod -aG vendas ana",
+      "b": "useradd -G vendas ana",
+      "c": "groupmod -a ana vendas",
+      "d": "adduser ana --group vendas"
+    },
+    "answer": "a"
+  },
+  {
+    "question": "O que o caractere `.` (ponto) representa em um caminho de arquivo?",
+    "options": {
+      "a": "O diretório pai.",
+      "b": "O diretório raiz.",
+      "c": "O diretório home do usuário.",
+      "d": "O diretório atual."
+    },
+    "answer": "d"
+  },
+  {
+    "question": "Qual dos seguintes comandos irá pesquisar por arquivos que pertencem ao usuário 'bob'?",
+    "options": {
+      "a": "find / -user bob",
+      "b": "grep bob /etc/passwd",
+      "c": "ls -u bob",
+      "d": "find / -name bob"
+    },
+    "answer": "a"
+  },
+  {
+    "question": "Qual ferramenta de linha de comando é um editor de texto popular que possui dois modos: inserção e comando?",
+    "options": {
+      "a": "nano",
+      "b": "gedit",
+      "c": "vim",
+      "d": "cat"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual comando é usado para exibir o endereço IP de uma máquina Linux?",
+    "options": {
+      "a": "netstat -i",
+      "b": "ipconfig",
+      "c": "ip addr",
+      "d": "route"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "A permissão 'sticky bit' em um diretório (como /tmp) garante que...",
+    "options": {
+      "a": "Apenas o dono do diretório pode criar arquivos nele.",
+      "b": "Ninguém pode listar os arquivos dentro do diretório.",
+      "c": "Um arquivo só pode ser deletado pelo seu dono, pelo dono do diretório ou pelo root.",
+      "d": "O diretório não pode ser excluído."
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual comando copia o diretório 'fotos' e todo o seu conteúdo para o destino '/media/backup'?",
+    "options": {
+      "a": "cp fotos /media/backup",
+      "b": "cp -r fotos /media/backup",
+      "c": "xcopy fotos /media/backup",
+      "d": "mv fotos /media/backup"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual comando exibe as últimas linhas de um arquivo e continua a monitorá-lo em tempo real para novas adições?",
+    "options": {
+      "a": "head -f",
+      "b": "cat -f",
+      "c": "tail -f",
+      "d": "less +F"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual caractere curinga (wildcard) é usado no shell para representar qualquer caractere único?",
+    "options": {
+      "a": "*",
+      "b": "?",
+      "c": "#",
+      "d": "&"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual comando é usado para exibir a quantidade de memória RAM (física e de troca) usada e livre no sistema?",
+    "options": {
+      "a": "cpuinfo",
+      "b": "df -m",
+      "c": "memstat",
+      "d": "free"
+    },
+    "answer": "d"
+  },
+  {
+    "question": "Ao usar o comando `useradd`, qual opção é usada para especificar o diretório home do novo usuário?",
+    "options": {
+      "a": "-h",
+      "b": "-s",
+      "c": "-d",
+      "d": "-g"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual é a principal função do comando `uname`?",
+    "options": {
+      "a": "Exibir o nome do usuário atual.",
+      "b": "Mostrar informações sobre o kernel do sistema, como nome e versão.",
+      "c": "Renomear um arquivo ou diretório.",
+      "d": "Verificar se um nome de usuário está em uso."
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual o propósito do redirecionador `>>`?",
+    "options": {
+      "a": "Redirecionar a saída de erro padrão (stderr).",
+      "b": "Anexar a saída de um comando ao final de um arquivo, sem apagar seu conteúdo.",
+      "c": "Receber entrada de um arquivo em vez do teclado.",
+      "d": "Sobrescrever o conteúdo de um arquivo com a saída de um comando."
+    },
+    "answer": "b"
+  },
+  {
+    "question": "No shell Bash, qual tecla é comumente usada para autocompletar nomes de comandos e arquivos?",
+    "options": {
+      "a": "Enter",
+      "b": "Ctrl",
+      "c": "Alt",
+      "d": "Tab"
+    },
+    "answer": "d"
+  },
+  {
+    "question": "Qual comando é usado para adicionar um novo grupo ao sistema?",
+    "options": {
+      "a": "addgroup",
+      "b": "groupadd",
+      "c": "newgroup",
+      "d": "mkgroup"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual comando é usado para contar o número de linhas, palavras e caracteres em um arquivo?",
+    "options": {
+      "a": "count",
+      "b": "stat",
+      "c": "wc",
+      "d": "sum"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "O que o comando `su -` faz, em contraste com o comando `su`?",
+    "options": {
+      "a": "Troca para o usuário root, mas mantém as variáveis de ambiente do usuário original.",
+      "b": "Abre um novo shell como root, simulando um login completo e carregando o perfil do root.",
+      "c": "Pede uma senha, enquanto `su` não pede.",
+      "d": "Executa um único comando como root e retorna ao usuário original."
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual dos seguintes diretórios virtuais contém informações em tempo real sobre os processos em execução no sistema?",
+    "options": {
+      "a": "/etc",
+      "b": "/dev",
+      "c": "/proc",
+      "d": "/run"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Para compactar um diretório chamado `dados` em um arquivo `dados.zip`, qual comando seria apropriado?",
+    "options": {
+      "a": "tar -cf dados.zip dados",
+      "b": "gzip dados > dados.zip",
+      "c": "zip -r dados.zip dados",
+      "d": "bzip2 -c dados > dados.zip"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual comando é usado para exibir os processos que estão em execução no sistema?",
+    "options": {
+      "a": "proc",
+      "b": "ps",
+      "c": "run",
+      "d": "jobs"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual arquivo é consultado para resolver nomes de host para endereços IP antes de uma consulta DNS ser feita?",
+    "options": {
+      "a": "/etc/resolv.conf",
+      "b": "/etc/nsswitch.conf",
+      "c": "/etc/hosts",
+      "d": "/etc/hostname"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Uma permissão de arquivo é `644`. O que isso significa para a categoria 'outros' (others)?",
+    "options": {
+      "a": "Nenhuma permissão (---)",
+      "b": "Apenas leitura (r--)",
+      "c": "Leitura e escrita (rw-)",
+      "d": "Leitura e execução (r-x)"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual é a principal função da Free Software Foundation (FSF)?",
+    "options": {
+      "a": "Manter e desenvolver o kernel do Linux.",
+      "b": "Promover a liberdade de usar, estudar, distribuir e modificar software.",
+      "c": "Desenvolver hardware de código aberto.",
+      "d": "Fornecer certificações de TI."
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual comando remove um usuário chamado 'carlos' do sistema, mas mantém seu diretório home?",
+    "options": {
+      "a": "userdel carlos",
+      "b": "userdel -r carlos",
+      "c": "deluser --remove-home carlos",
+      "d": "rmuser carlos"
+    },
+    "answer": "a"
+  },
+  {
+    "question": "Qual comando exibe as linhas de um arquivo de texto em ordem alfabética?",
+    "options": {
+      "a": "order",
+      "b": "sort",
+      "c": "list",
+      "d": "alpha"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "O que a primeira linha `#!/bin/bash` no início de um arquivo de script significa?",
+    "options": {
+      "a": "É um comentário que informa a versão do script.",
+      "b": "Carrega a biblioteca de funções do Bash.",
+      "c": "É um 'shebang' que especifica o interpretador (shell) a ser usado para executar o script.",
+      "d": "Define as permissões de execução para o script."
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual opção do comando `grep` é usada para fazer uma busca que não diferencia maiúsculas de minúsculas (case-insensitive)?",
+    "options": {
+      "a": "-c",
+      "b": "-v",
+      "c": "-l",
+      "d": "-i"
+    },
+    "answer": "d"
+  },
+  {
+    "question": "Qual é o nome do sistema de gerenciamento de pacotes usado por distribuições como Debian e Ubuntu?",
+    "options": {
+      "a": "yum",
+      "b": "pacman",
+      "c": "dpkg",
+      "d": "rpm"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Para visualizar o conteúdo de um arquivo compactado com `gzip` sem extraí-lo para o disco, qual comando pode ser usado?",
+    "options": {
+      "a": "cat",
+      "b": "gzcat ou zcat",
+      "c": "less",
+      "d": "type"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual comando exibe uma lista interativa de processos, ordenada pelo uso da CPU em tempo real?",
+    "options": {
+      "a": "ps aux",
+      "b": "proc",
+      "c": "top",
+      "d": "procs"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "O que o comando `umask` controla?",
+    "options": {
+      "a": "O número máximo de arquivos que um usuário pode criar.",
+      "b": "As permissões padrão para novos arquivos e diretórios criados.",
+      "c": "A quantidade de espaço em disco que um usuário pode utilizar.",
+      "d": "As máscaras de rede para as interfaces."
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual dos seguintes NÃO é considerado um shell do Linux?",
+    "options": {
+      "a": "bash",
+      "b": "zsh",
+      "c": "csh",
+      "d": "powershell"
+    },
+    "answer": "d"
+  },
+  {
+    "question": "Qual comando é usado para exibir quem está logado no sistema?",
+    "options": {
+      "a": "who",
+      "b": "id",
+      "c": "users",
+      "d": "finger"
+    },
+    "answer": "a"
+  },
+  {
+    "question": "Se você executar `grep -v 'info' log.txt`, o que acontecerá?",
+    "options": {
+      "a": "Exibirá apenas as linhas que contêm 'info'.",
+      "b": "Contará o número de linhas que contêm 'info'.",
+      "c": "Exibirá todas as linhas que NÃO contêm 'info'.",
+      "d": "Mostrará o log em modo verboso."
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual é o propósito do comando `whatis`?",
+    "options": {
+      "a": "Pesquisar por arquivos no sistema.",
+      "b": "Mostrar uma breve descrição de uma página de manual de um comando.",
+      "c": "Traduzir um comando para outra linguagem.",
+      "d": "Exibir a versão detalhada de um comando."
+    },
+    "answer": "b"
+  },
+  {
+    "question": "No comando `tar -xjf arquivo.tar.bz2`, para que serve a opção 'j'?",
+    "options": {
+      "a": "Para criar um novo 'job' em segundo plano.",
+      "b": "Para especificar o uso da compressão bzip2.",
+      "c": "Para listar o conteúdo do arquivo sem extrair.",
+      "d": "Para unir múltiplos arquivos .tar."
+    },
+    "answer": "b"
+  },
+  {
+    "question": "O que é 'Open Source'?",
+    "options": {
+      "a": "Software que é sempre gratuito.",
+      "b": "Software cujo código-fonte está disponível para qualquer pessoa ver, modificar e distribuir.",
+      "c": "Um sistema operacional específico.",
+      "d": "Software que só pode ser usado em servidores Linux."
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual arquivo contém a lista de servidores DNS que o sistema usará para resolver nomes de domínio?",
+    "options": {
+      "a": "/etc/hosts",
+      "b": "/etc/network/interfaces",
+      "c": "/etc/resolv.conf",
+      "d": "/etc/dns.conf"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "A permissão SUID (Set User ID) em um arquivo executável permite que...",
+    "options": {
+      "a": "Apenas o dono do arquivo possa executá-lo.",
+      "b": "O arquivo seja executado com as permissões do dono do arquivo, e não de quem o executou.",
+      "c": "O arquivo não possa ser modificado por ninguém, exceto o root.",
+      "d": "O arquivo seja executado com as permissões do grupo do arquivo."
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual comando é usado para exibir a quantidade de espaço em disco usada por um diretório específico?",
+    "options": {
+      "a": "df",
+      "b": "du",
+      "c": "ds",
+      "d": "size"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual comando é usado para remover linhas duplicadas consecutivas de um arquivo?",
+    "options": {
+      "a": "sort",
+      "b": "grep -v",
+      "c": "rmdup",
+      "d": "uniq"
+    },
+    "answer": "d"
+  },
+  {
+    "question": "No contexto de licenciamento, o que significa 'copyleft'?",
+    "options": {
+      "a": "É o oposto de 'copyright' e significa que não há dono.",
+      "b": "Uma prática que usa as leis de copyright para garantir que software permaneça livre.",
+      "c": "Uma licença que permite o uso em software proprietário sem restrições.",
+      "d": "Uma licença que se aplica apenas a documentação."
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual dos seguintes comandos irá pesquisar em todas as páginas de manual por uma palavra-chave?",
+    "options": {
+      "a": "man -k",
+      "b": "man -f",
+      "c": "find man",
+      "d": "grep man"
+    },
+    "answer": "a"
+  },
+  {
+    "question": "Qual é o nome do primeiro processo iniciado pelo kernel Linux, que é o ancestral de todos os outros processos?",
+    "options": {
+      "a": "kernel",
+      "b": "init ou systemd",
+      "c": "bash",
+      "d": "getty"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual comando descompacta um arquivo chamado `arquivo.gz`?",
+    "options": {
+      "a": "gzip -d arquivo.gz",
+      "b": "tar -xf arquivo.gz",
+      "c": "unzip arquivo.gz",
+      "d": "gzopen arquivo.gz"
+    },
+    "answer": "a"
+  },
+  {
+    "question": "Qual campo no arquivo `/etc/passwd` especifica o shell de login padrão de um usuário?",
+    "options": {
+      "a": "O primeiro campo.",
+      "b": "O terceiro campo (UID).",
+      "c": "O sexto campo (diretório home).",
+      "d": "O último (sétimo) campo."
+    },
+    "answer": "d"
+  },
+  {
+    "question": "O comando `ls -t` ordena os arquivos por:",
+    "options": {
+      "a": "Tamanho (Size).",
+      "b": "Tipo de arquivo (Type).",
+      "c": "Data e hora da última modificação.",
+      "d": "Ordem alfabética reversa."
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual é a principal função de um sistema de controle de versão como o Git?",
+    "options": {
+      "a": "Compactar arquivos de código para economizar espaço.",
+      "b": "Executar testes automatizados no código.",
+      "c": "Controlar e gerenciar o histórico de alterações no código-fonte.",
+      "d": "Instalar dependências de software."
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual sinal o comando `kill -9` envia para um processo?",
+    "options": {
+      "a": "SIGHUP (Hangup)",
+      "b": "SIGTERM (Terminate)",
+      "c": "SIGINT (Interrupt)",
+      "d": "SIGKILL (Kill)"
+    },
+    "answer": "d"
+  },
+  {
+    "question": "Qual comando pode ser usado para exibir o caminho onde um executável (como `ls`) está localizado?",
+    "options": {
+      "a": "whereis",
+      "b": "which",
+      "c": "find",
+      "d": "locate"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual é o nome comum para o prompt de um usuário não-privilegiado (normal)?",
+    "options": {
+      "a": "#",
+      "b": "%",
+      "c": ">",
+      "d": "$"
+    },
+    "answer": "d"
+  },
+  {
+    "question": "Qual dos seguintes é um editor de texto de linha de comando conhecido por sua simplicidade e por exibir os atalhos na parte inferior da tela?",
+    "options": {
+      "a": "vi",
+      "b": "emacs",
+      "c": "nano",
+      "d": "ed"
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Para listar o conteúdo de um arquivo .tar sem extraí-lo, qual opção do comando `tar` é usada?",
+    "options": {
+      "a": "-x",
+      "b": "-c",
+      "c": "-l",
+      "d": "-t"
+    },
+    "answer": "d"
+  },
+  {
+    "question": "O que o diretório `/boot` tipicamente contém?",
+    "options": {
+      "a": "Arquivos de log do sistema.",
+      "b": "Bibliotecas essenciais para os binários.",
+      "c": "O kernel do Linux e arquivos relacionados ao gerenciador de inicialização (boot loader).",
+      "d": "Arquivos de configuração de todos os programas."
+    },
+    "answer": "c"
+  },
+  {
+    "question": "Qual comando você usaria para criar um arquivo vazio chamado `novo_arquivo.txt`?",
+    "options": {
+      "a": "create novo_arquivo.txt",
+      "b": "touch novo_arquivo.txt",
+      "c": "mkfile novo_arquivo.txt",
+      "d": "echo > novo_arquivo.txt"
+    },
+    "answer": "b"
+  },
+  {
+    "question": "Qual comando é usado para exibir o nome do host da máquina local?",
+    "options": {
+      "a": "hostname",
+      "b": "host",
+      "c": "ip",
+      "d": "domainname"
+    },
+    "answer": "a"
+  },
+  {
+    "question": "O que um 'hard link' (link físico) compartilha com o arquivo original?",
+    "options": {
+      "a": "O caminho do arquivo.",
+      "b": "O nome do arquivo.",
+      "c": "O inode e os blocos de dados.",
+      "d": "As permissões de acesso."
+    },
+    "answer": "c"
+  }
+]

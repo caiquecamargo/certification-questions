@@ -1,0 +1,11 @@
+[{
+  "title": "LPI Linux Essentials",
+  "slug": "lpi-linux-essentials",
+  "description": "Certificação que cobre os fundamentos do Linux, incluindo comandos básicos, gerenciamento de arquivos e conceitos de rede.",
+  "image": "/lpi-essentials.webp",
+  "url": "https://www.lpi.org/our-certifications/linux-essentials-overview",
+  "config": {
+    "questionsPerTest": 40,
+    "timeLimit": 60
+  }
+}]
