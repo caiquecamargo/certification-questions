@@ -97,6 +97,7 @@ const {
   navigatePrevious,
   selectAnswer,
   completeSession,
+  submitTest,
 } = useTestSession();
 
 // Computed properties
@@ -135,7 +136,6 @@ function handleAnswerSelected(questionHash: string, answer: string) {
 
 function handleCompleteTest() {
   completeSession();
-  // TODO: Navigate to results page
-  console.log('Test completed!', testSession.value);
+  submitTest();
 }
 </script>

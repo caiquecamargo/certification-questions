@@ -4,7 +4,6 @@ import type { TestResults } from '@/utils/test-results';
 import { computed, ref } from 'vue';
 
 import { calculateTestResults } from '@/utils/test-results';
-
 import { useCertifications } from './use-certifications';
 import { useLocalStorage } from './use-local-storage';
 
