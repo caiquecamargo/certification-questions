@@ -20,5 +20,7 @@ declare module 'vue-router/auto-routes' {
   export interface RouteNamedMap {
     'home': RouteRecordInfo<'home', '/', Record<never, never>, Record<never, never>>,
     'certifications': RouteRecordInfo<'certifications', '/certifications/:type?', { type?: ParamValueZeroOrOne<true> }, { type?: ParamValueZeroOrOne<false> }>,
+    '/certifications/[[type]]-new': RouteRecordInfo<'/certifications/[[type]]-new', '/certifications/:type?-new', { type?: ParamValueZeroOrOne<true> }, { type?: ParamValueZeroOrOne<false> }>,
+    '/historical-results': RouteRecordInfo<'/historical-results', '/historical-results', Record<never, never>, Record<never, never>>,
   }
 }

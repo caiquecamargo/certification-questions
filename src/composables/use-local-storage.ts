@@ -138,6 +138,28 @@ export function useLocalStorage() {
     }
   };
 
+  const deleteTestResult = (sessionId: string): boolean => {
+    try {
+      const existingResults = getTestResults();
+      const updatedResults = existingResults.filter(result => result.sessionId !== sessionId);
+
+      if (existingResults.length === updatedResults.length) {
+        return false; // No result found with that sessionId
+      }
+
+      localStorage.setItem(
+        STORAGE_KEYS.RESULTS,
+        JSON.stringify(updatedResults),
+      );
+
+      return true;
+    }
+    catch (error) {
+      console.warn('Failed to delete test result:', error);
+      return false;
+    }
+  };
+
   const clearAllData = (): void => {
     try {
       Object.values(STORAGE_KEYS).forEach((key) => {
@@ -155,6 +177,7 @@ export function useLocalStorage() {
     getAllQuestionAttempts,
     saveTestResult,
     getTestResults,
+    deleteTestResult,
     saveUserPreferences,
     getUserPreferences,
     clearAllData,
